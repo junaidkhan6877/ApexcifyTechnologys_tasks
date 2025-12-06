@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<link rel="stylesheet" href="calculater.css">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculater</title>
+</head>
+
+<body>
+    <div class="container">
+        <div class="calculter">
+            <form>
+                <div class="display">
+                    <input type="text" name="display" id="display" readonly style="background-color: aliceblue;  height: 80px;">
+                </div>
+                <div>
+                    <input type="button" value="AC" onclick="clearDisplay()" class="oprater">
+                    <input type="button" value="DE" onclick="deleteLastCharacter()" class="oprater">
+                    <input type="button" value="." onclick="appendCharacter('.')" class="oprater">
+                    <input type="button" value="/" onclick="appendCharacter('/')" class="oprater">
+                </div>
+
+                <div>
+                    <input type="button" value="7" onclick="appendCharacter('7')">
+                    <input type="button" value="8" onclick="appendCharacter('8')">
+                    <input type="button" value="9" onclick="appendCharacter('9')">
+                    <input type="button" value="*" onclick="appendCharacter('*')" class="oprater">
+                </div>
+
+                <div>
+                    <input type="button" value="4" onclick="appendCharacter('4')">
+                    <input type="button" value="5" onclick="appendCharacter('5')">
+                    <input type="button" value="6" onclick="appendCharacter('6')">
+                    <input type="button" value="-" onclick="appendCharacter('-')" class="oprater">
+                </div>
+
+                <div>
+                    <input type="button" value="1" onclick="appendCharacter('1')">
+                    <input type="button" value="2" onclick="appendCharacter('2')">
+                    <input type="button" value="3" onclick="appendCharacter('3')">
+                    <input type="button" value="+" onclick="appendCharacter('+')" class="oprater">
+                </div>
+
+                <div>
+                    <input type="button" value="00" onclick="appendCharacter('00')">
+                    <input type="button" value="0" onclick="appendCharacter('0')">
+                    <input type="button" value="=" onclick="calculate()" class="equal oprater">
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const display = document.getElementById('display');
+
+        // Append character to the display
+        function appendCharacter(character) {
+            display.value += character;
+        }
+
+        // Clear the display
+        function clearDisplay() {
+            display.value = '';
+        }
+
+        // Delete last character from display
+        function deleteLastCharacter() {
+            display.value = display.value.slice(0, -1);
+        }
+
+        // Calculate the expression
+        function calculate() {
+            try {
+                display.value = eval(display.value);
+            } catch (error) {
+                display.value = 'Error';
+            }
+        }
+
+        // Keyboard event listener
+        document.addEventListener('keydown', function(event) {
+            const key = event.key;
+
+            // Handle number keys, operators and others
+            if ('0123456789'.includes(key)) {
+                appendCharacter(key);
+            } else if ('+-*/.'.includes(key)) {
+                appendCharacter(key);
+            } else if (key === 'Enter' || key === '=') {
+                calculate();
+            } else if (key === 'Backspace') {
+                deleteLastCharacter();
+            } else if (key === 'Escape') {
+                clearDisplay();
+            }
+        });
+    </script>
+</body>
+
+</html>
