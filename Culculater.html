@@ -1,68 +1,272 @@
 <!DOCTYPE html>
 <html lang="en">
-<link rel="stylesheet" href="calculater.css">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculater</title>
-</head>
+    <title>Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
 
+        body {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px;
+            padding: 20px;
+        }
+
+        .calculator {
+            background: linear-gradient(145deg, #2d2d44, #252538);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 
+                -8px -8px 15px rgba(255, 255, 255, 0.05),
+                8px 8px 20px rgba(0, 0, 0, 0.3),
+                inset 2px 2px 5px rgba(255, 255, 255, 0.05),
+                inset -2px -2px 5px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .calculator form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .display {
+            margin-bottom: 10px;
+        }
+
+        .display input {
+            width: 100%;
+            height: 100px;
+            background: rgba(0, 0, 0, 0.3);
+            border: none;
+            border-radius: 15px;
+            color: white;
+            font-size: 36px;
+            text-align: right;
+            padding: 0 20px;
+            outline: none;
+            box-shadow: 
+                inset 5px 5px 10px rgba(0, 0, 0, 0.5),
+                inset -5px -5px 10px rgba(255, 255, 255, 0.05);
+            letter-spacing: 1px;
+            font-weight: 300;
+            pointer-events: none;
+        }
+
+        .button-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .calculator form input[type="button"] {
+            flex: 1;
+            height: 70px;
+            border: none;
+            border-radius: 15px;
+            background: linear-gradient(145deg, #2d2d44, #252538);
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 
+                -5px -5px 10px rgba(255, 255, 255, 0.05),
+                5px 5px 10px rgba(0, 0, 0, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-width: 0;
+        }
+
+        .calculator form input[type="button"]:hover {
+            transform: translateY(-2px);
+            box-shadow: 
+                -3px -3px 8px rgba(255, 255, 255, 0.05),
+                3px 3px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .calculator form input[type="button"]:active {
+            transform: translateY(1px);
+            box-shadow: 
+                inset 2px 2px 5px rgba(0, 0, 0, 0.3),
+                inset -2px -2px 5px rgba(255, 255, 255, 0.05);
+        }
+
+        .calculator form input[type="button"].operator {
+            color: #33ffd8;
+            background: linear-gradient(145deg, #2a3b3a, #223331);
+            font-weight: 500;
+        }
+
+        .calculator form input[type="button"].equal {
+            background: linear-gradient(145deg, #ff9500, #e68500);
+            color: white;
+            font-weight: 500;
+            flex: 2.2;
+        }
+
+        .calculator form input[type="button"].special {
+            color: #ff6b6b;
+            font-weight: 500;
+        }
+
+        /* Animation for button press */
+        @keyframes buttonPress {
+            0% { transform: scale(1); }
+            50% { transform: scale(0.95); }
+            100% { transform: scale(1); }
+        }
+
+        .calculator form input[type="button"]:active {
+            animation: buttonPress 0.2s ease;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .calculator {
+                padding: 15px;
+            }
+            
+            .calculator form input[type="button"] {
+                height: 60px;
+                font-size: 20px;
+            }
+            
+            .display input {
+                height: 80px;
+                font-size: 32px;
+                padding: 0 15px;
+            }
+            
+            .button-row {
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .calculator form input[type="button"] {
+                height: 55px;
+                font-size: 18px;
+            }
+            
+            .display input {
+                height: 70px;
+                font-size: 28px;
+            }
+        }
+
+        /* Title styling */
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 20px;
+            font-weight: 300;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+            letter-spacing: 1px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
 <body>
     <div class="container">
-        <div class="calculter">
+        <h1>Scientific Calculator</h1>
+        <div class="calculator">
             <form>
                 <div class="display">
-                    <input type="text" name="display" id="display" readonly style="background-color: aliceblue;  height: 80px;">
+                    <input type="text" name="display" id="display" readonly >
                 </div>
-                <div>
-                    <input type="button" value="AC" onclick="clearDisplay()" class="oprater">
-                    <input type="button" value="DE" onclick="deleteLastCharacter()" class="oprater">
-                    <input type="button" value="." onclick="appendCharacter('.')" class="oprater">
-                    <input type="button" value="/" onclick="appendCharacter('/')" class="oprater">
+                
+                <div class="button-row">
+                    <input type="button" value="AC" onclick="clearDisplay()" class="special" title="Clear All">
+                    <input type="button" value="DEL" onclick="deleteLastCharacter()" class="special" title="Delete Last">
+                    <input type="button" value="%" onclick="appendCharacter('%')" class="operator">
+                    <input type="button" value="/" onclick="appendCharacter('/')" class="operator">
                 </div>
 
-                <div>
+                <div class="button-row">
                     <input type="button" value="7" onclick="appendCharacter('7')">
                     <input type="button" value="8" onclick="appendCharacter('8')">
                     <input type="button" value="9" onclick="appendCharacter('9')">
-                    <input type="button" value="*" onclick="appendCharacter('*')" class="oprater">
+                    <input type="button" value="*" onclick="appendCharacter('*')" class="operator">
                 </div>
 
-                <div>
+                <div class="button-row">
                     <input type="button" value="4" onclick="appendCharacter('4')">
                     <input type="button" value="5" onclick="appendCharacter('5')">
                     <input type="button" value="6" onclick="appendCharacter('6')">
-                    <input type="button" value="-" onclick="appendCharacter('-')" class="oprater">
+                    <input type="button" value="-" onclick="appendCharacter('-')" class="operator">
                 </div>
 
-                <div>
+                <div class="button-row">
                     <input type="button" value="1" onclick="appendCharacter('1')">
                     <input type="button" value="2" onclick="appendCharacter('2')">
                     <input type="button" value="3" onclick="appendCharacter('3')">
-                    <input type="button" value="+" onclick="appendCharacter('+')" class="oprater">
+                    <input type="button" value="+" onclick="appendCharacter('+')" class="operator">
                 </div>
 
-                <div>
-                    <input type="button" value="00" onclick="appendCharacter('00')">
+                <div class="button-row">
                     <input type="button" value="0" onclick="appendCharacter('0')">
-                    <input type="button" value="=" onclick="calculate()" class="equal oprater">
+                    <input type="button" value="." onclick="appendCharacter('.')" class="operator">
+                    <input type="button" value="=" onclick="calculate()" class="equal">
                 </div>
             </form>
+        </div>
+        <div class="footer">
+            Use keyboard or click buttons | ESC to clear
         </div>
     </div>
 
     <script>
         const display = document.getElementById('display');
+        let lastResult = '';
 
         // Append character to the display
         function appendCharacter(character) {
+            // Prevent multiple decimal points in a number
+            if (character === '.') {
+                const currentValue = display.value;
+                const parts = currentValue.split(/[\+\-\*\/]/);
+                const lastPart = parts[parts.length - 1];
+                
+                if (lastPart.includes('.')) {
+                    return;
+                }
+            }
+            
             display.value += character;
+            updateDisplayScroll();
         }
 
         // Clear the display
         function clearDisplay() {
             display.value = '';
+            lastResult = '';
         }
 
         // Delete last character from display
@@ -73,30 +277,89 @@
         // Calculate the expression
         function calculate() {
             try {
-                display.value = eval(display.value);
+                let expression = display.value;
+                
+                // Handle percentage
+                expression = expression.replace(/(\d+(\.\d+)?)%/g, function(match, p1) {
+                    return '(' + p1 + '/100)';
+                });
+                
+                // Handle power of 2 (for future expansion)
+                expression = expression.replace(/(\d+(\.\d+)?)\^2/g, function(match, p1) {
+                    return 'Math.pow(' + p1 + ',2)';
+                });
+                
+                // Evaluate the expression
+                const result = eval(expression);
+                
+                // Check if result is valid
+                if (isNaN(result) || !isFinite(result)) {
+                    display.value = 'Error';
+                } else {
+                    // Round to 10 decimal places to avoid floating point precision issues
+                    display.value = parseFloat(result.toFixed(10)).toString();
+                    lastResult = display.value;
+                }
             } catch (error) {
                 display.value = 'Error';
             }
+            updateDisplayScroll();
+        }
+
+        // Update display scroll position
+        function updateDisplayScroll() {
+            display.scrollLeft = display.scrollWidth;
         }
 
         // Keyboard event listener
         document.addEventListener('keydown', function(event) {
             const key = event.key;
+            
+            // Prevent default for calculator keys
+            if ('0123456789+-*/.%=EnterEscapeBackspace'.includes(key)) {
+                event.preventDefault();
+            }
 
-            // Handle number keys, operators and others
+            // Handle number keys
             if ('0123456789'.includes(key)) {
                 appendCharacter(key);
-            } else if ('+-*/.'.includes(key)) {
+            } 
+            // Handle operators
+            else if ('+-*/.'.includes(key)) {
                 appendCharacter(key);
-            } else if (key === 'Enter' || key === '=') {
+            } 
+            // Handle percentage
+            else if (key === '%') {
+                appendCharacter('%');
+            }
+            // Handle equals and Enter
+            else if (key === 'Enter' || key === '=') {
                 calculate();
-            } else if (key === 'Backspace') {
+            } 
+            // Handle Backspace
+            else if (key === 'Backspace') {
                 deleteLastCharacter();
-            } else if (key === 'Escape') {
+            } 
+            // Handle Escape for clear
+            else if (key === 'Escape') {
                 clearDisplay();
             }
         });
+
+        // Focus the display on load
+        window.addEventListener('load', function() {
+            display.focus();
+        });
+
+        // Add animation for button clicks
+        document.querySelectorAll('input[type="button"]').forEach(button => {
+            button.addEventListener('click', function() {
+                this.style.animation = 'buttonPress 0.2s ease';
+                setTimeout(() => {
+                    this.style.animation = '';
+                }, 200);
+            });
+        });
     </script>
 </body>
-
 </html>
